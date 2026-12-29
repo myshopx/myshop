@@ -156,10 +156,7 @@ function createGarland() {
   const garland = document.getElementById("nyGarland");
   if (!garland) return;
   garland.innerHTML = "";
-  for (let i = 0; i < 26; i++) {
-    const bulb = document.createElement("span");
-    garland.appendChild(bulb);
-  }
+  for (let i = 0; i < 26; i++) garland.appendChild(document.createElement("span"));
 }
 
 function createNySnow() {
