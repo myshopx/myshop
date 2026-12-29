@@ -564,3 +564,25 @@ body {
   }
   .snow { display: none; }
 }
+.theme-switcher {
+  display: flex;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+}
+.theme-btn {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s;
+}
+.theme-btn:hover { color: var(--text); }
+.theme-btn--active { background: var(--accent); color: #fff; }
