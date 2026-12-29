@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- Снежинки (появляются в новогодней теме) -->
   <div class="snow" id="snow"></div>
 
   <header class="header">
@@ -23,7 +22,12 @@
         <a href="#contacts">Контакты</a>
       </nav>
       <div class="header__actions">
-        <button class="theme-btn" id="themeToggle" title="Переключить тему">🎄 Новый год</button>
+        <div class="theme-switcher">
+          <button class="theme-btn theme-btn--active" data-theme-btn="dark">🌙 Тёмная</button>
+          <button class="theme-btn" data-theme-btn="light">☀️ Светлая</button>
+          <button class="theme-btn" data-theme-btn="newyear-dark">🎄 НГ тёмная</button>
+          <button class="theme-btn" data-theme-btn="newyear-light">❄️ НГ светлая</button>
+        </div>
         <button class="cart-btn" id="cartOpenBtn">
           🛒 Корзина <span class="cart-count" id="cartCount">0</span>
         </button>
