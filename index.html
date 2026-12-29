@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyShop — техника, которая работает на тебя</title>
+  <link rel="stylesheet" href="my.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">My<span>Shop</span></a>
+      <nav class="nav">
+        <a href="#about">О нас</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="cart-btn" id="cartOpenBtn">
+        🛒 Корзина <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <span class="hero__badge">Новинки каждую неделю · Доставка по РФ</span>
+        <h1>Техника, которая <span>работает на тебя</span></h1>
+        <p>Подбираем смартфоны, ноутбуки, аудио и гаджеты, которые реально нужны. Честные цены, официальная гарантия и поддержка 24/7.</p>
+        <div class="hero__actions">
+          <a href="#catalog" class="btn">Выбрать технику</a>
+          <a href="#about" class="btn btn--ghost">Почему мы</a>
+        </div>
+        <div class="hero__stats">
+          <div><strong>5000+</strong><span>клиентов</span></div>
+          <div><strong>24/7</strong><span>поддержка</span></div>
+          <div><strong>365 дней</strong><span>гарантия</span></div>
+          <div><strong>98%</strong><span>довольны</span></div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__card">📱</div>
+        <div class="hero__card hero__card--accent">💻</div>
+        <div class="hero__card">🎧</div>
+        <div class="hero__card">⌚</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brands">
+    <div class="container brands__inner">
+      <button class="brands__item" data-brand="Apple">🍎 Apple</button>
+      <button class="brands__item" data-brand="Xiaomi">🤖 Xiaomi</button>
+      <button class="brands__item" data-brand="Samsung">💠 Samsung</button>
+      <button class="brands__item" data-brand="Sony">🎮 Sony</button>
+      <button class="brands__item" data-brand="ASUS">💻 ASUS</button>
+      <button class="brands__item" data-brand="JBL">🎧 JBL</button>
+    </div>
+  </section>
+
+  <section id="about" class="section section--alt">
+    <div class="container">
+      <h2 class="section__title">Почему <span>MyShop</span></h2>
+      <p class="section__subtitle">Мы не просто продаём технику — мы помогаем выбрать то, что действительно подойдёт именно вам.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="feature__icon">⚡</div>
+          <h3>Быстрая доставка</h3>
+          <p>Отправляем заказы в день покупки. По Москве — в тот же день, по России — от 2 дней.</p>
+        </div>
+        <div class="feature">
+          <div class="feature__icon">🛡️</div>
+          <h3>Гарантия и проверка</h3>
+          <p>Каждый товар проверяем перед отправкой. Официальная гарантия — 12 месяцев.</p>
+        </div>
+        <div class="feature">
+          <div class="feature__icon">💬</div>
+          <h3>Поддержка 24/7</h3>
+          <p>Поможем выбрать, ответим на вопросы и решим любую ситуацию.</p>
+        </div>
+        <div class="feature">
+          <div class="feature__icon">💳</div>
+          <h3>Удобная оплата</h3>
+          <p>Картой, наличными при получении или в рассрочку. Все чеки официальные.</p>
+        </div>
+        <div class="feature">
+          <div class="feature__icon">🔍</div>
+          <h3>Честные цены</h3>
+          <p>Работаем напрямую с поставщиками. Никаких скрытых комиссий.</p>
+        </div>
+        <div class="feature">
+          <div class="feature__icon">📦</div>
+          <h3>Большой выбор</h3>
+          <p>Смартфоны, ноутбуки, наушники, часы и аксессуары. Следим за новинками.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="section">
+    <div class="container">
+      <h2 class="section__title">Популярные <span>товары</span></h2>
+      <p class="section__subtitle">Нажмите «Подробнее» — откроется карточка с полным описанием, характеристиками, комплектацией и гарантией.</p>
+
+      <div class="catalog__filters">
+        <button class="filter-btn filter-btn--active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="phone">Смартфоны</button>
+        <button class="filter-btn" data-filter="laptop">Ноутбуки</button>
+        <button class="filter-btn" data-filter="audio">Аудио</button>
+        <button class="filter-btn" data-filter="gadget">Гаджеты</button>
+      </div>
+
+      <div class="catalog">
+        <div class="product" data-category="phone" data-brand="Xiaomi">
+          <div class="product__badge">Хит</div>
+          <div class="product__img">📱</div>
+          <h3>Смартфон Pro X</h3>
+          <p class="product__desc">Флагман: 6.7" AMOLED 120 Гц, 256 ГБ, камера 50 МП, батарея 5000 мА·ч.</p>
+          <div class="product__rating">★★★★★ <span>4.9</span> · 128 отзывов</div>
+          <div class="product__stock">В наличии · 14 шт.</div>
+          <div class="product__price">39 990 ₽</div>
+          <div class="product__actions">
+            <button class="btn btn--small btn--ghost" data-product="Смартфон Pro X">Подробнее</button>
+            <button class="btn btn--small btn--full" data-add="Смартфон Pro X">В корзину</button>
+          </div>
+        </div>
+
+        <div class="product" data-category="laptop" data-brand="ASUS">
+          <div class="product__badge product__badge--blue">Новинка</div>
+          <div class="product__img">💻</div>
+          <h3>Ноутбук Air 14</h3>
+          <p class="product__desc">14" IPS, 16 ГБ RAM, 512 ГБ SSD, вес 1.3 кг, до 12 часов работы.</p>
+          <div class="product__rating">★★★★★ <span>4.8</span> · 86 отзывов</div>
+          <div class="product__stock">В наличии · 7 шт.</div>
+          <div class="product__price">54 990 ₽</div>
+          <div class="product__actions">
+            <button class="btn btn--small btn--ghost" data-product="Ноутбук Air 14">Подробнее</button>
+            <button class="btn btn--small btn--full" data-add="Ноутбук Air 14">В корзину</button>
+          </div>
+        </div>
+
+        <div class="product" data-category="audio" data-brand="JBL">
+          <div class="product__badge product__badge--green">-15%</div>
+          <div class="product__img">🎧</div>
+          <h3>Наушники SoundFlow</h3>
+          <p class="product__desc">Активное шумоподавление, Bluetooth 5.3, до 30 часов работы.</p>
+          <div class="product__rating">★★★★★ <span>4.7</span> · 54 отзыва</div>
+          <div class="product__stock">В наличии · 23 шт.</div>
+          <div class="product__price">7 990 ₽ <s>9 390 ₽</s></div>
+          <div class="product__actions">
+            <button class="btn btn--small btn--ghost" data-product="Наушники SoundFlow">Подробнее</button>
+            <button class="btn btn--small btn--full" data-add="Наушники SoundFlow">В корзину</button>
+          </div>
+        </div>
+
+        <div class="product" data-category="gadget" data-brand="Samsung">
+          <div class="product__img">⌚</div>
+          <h3>Смарт-часы Pulse</h3>
+          <p class="product__desc">1.4" AMOLED, до 10 дней, пульс/кислород/сон, защита 5 ATM.</p>
+          <div class="product__rating">★★★★☆ <span>4.5</span> · 41 отзыв</div>
+          <div class="product__stock">В наличии · 9 шт.</div>
+          <div class="product__price">12 990 ₽</div>
+          <div class="product__actions">
+            <button class="btn btn--small btn--ghost" data-product="Смарт-часы Pulse">Подробнее</button>
+            <button class="btn btn--small btn--full" data-add="Смарт-часы Pulse">В корзину</button>
+          </div>
+        </div>
+
+        <div class="product" data-category="audio" data-brand="Sony">
+          <div class="product__badge product__badge--blue">Топ</div>
+          <div class="product__img">🔊</div>
+          <h3>Колонка BoomBox</h3>
+          <p class="product__desc">30 Вт, IPX7, Bluetooth 5.2, до 20 часов без розетки.</p>
+          <div class="product__rating">★★★★★ <span>4.8</span> · 63 отзыва</div>
+          <div class="product__stock">В наличии · 18 шт.</div>
+          <div class="product__price">5 990 ₽</div>
+          <div class="product__actions">
+            <button class="btn btn--small btn--ghost" data-product="Колонка BoomBox">Подробнее</button>
+            <button class="btn btn--small btn--full" data-add="Колонка BoomBox">В корзину</button>
+          </div>
+        </div>
+
+        <div class="product" data-category="gadget" data-brand="Sony">
+          <div class="product__img">📷</div>
+          <h3>Экшн-камера GoPro</h3>
+          <p class="product__desc">4K 60 fps, 20 МП, защита до 10 м, электронная стабилизация.</p>
+          <div class="product__rating">★★★★★ <span>4.6</span> · 37 отзывов</div>
+          <div class="product__stock">В наличии · 5 шт.</div>
+          <div class="product__price">29 990 ₽</div>
+          <div class="product__actions">
+            <button class="btn btn--small btn--ghost" data-product="Экшн-камера GoPro">Подробнее</button>
+            <button class="btn btn--small btn--full" data-add="Экшн-камера GoPro">В корзину</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="section section--alt">
+    <div class="container">
+      <h2 class="section__title">Отзывы <span>клиентов</span></h2>
+      <p class="section__subtitle">Реальные люди — реальные впечатления.</p>
+      <div class="reviews">
+        <div class="review">
+          <div class="review__stars">★★★★★</div>
+          <p>«Заказала наушники — пришли на следующий день, всё упаковано идеально. Звук супер!»</p>
+          <div class="review__author">Анна, Москва</div>
+        </div>
+        <div class="review">
+          <div class="review__stars">★★★★★</div>
+          <p>«Помогли выбрать ноутбук под учёбу, не навязывали лишнего. Цена оказалась ниже, чем в магазине.»</p>
+          <div class="review__author">Дмитрий, Казань</div>
+        </div>
+        <div class="review">
+          <div class="review__stars">★★★★★</div>
+          <p>«Смартфон пришёл с проверкой при курьере. Всё честно, гарантия оформлена. Буду брать ещё.»</p>
+          <div class="review__author">Мария, Санкт-Петербург</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery" class="section">
+    <div class="container">
+      <h2 class="section__title">Доставка и <span>оплата</span></h2>
+      <p class="section__subtitle">Рассказываем, как всё устроено — чтобы вы знали, чего ожидать.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>🚚 Способы доставки</h3>
+          <ul>
+            <li>Курьер по Москве — в день заказа</li>
+            <li>СДЭК / Почта России — 2–7 дней</li>
+            <li>Пункт выдачи — бесплатно от 3 000 ₽</li>
+            <li>Самовывоз со склада — по договорённости</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>💳 Способы оплаты</h3>
+          <ul>
+            <li>Банковская карта онлайн</li>
+            <li>Наличными при получении</li>
+            <li>Рассрочка 0-0-6 (по согласованию)</li>
+            <li>Оплата по счёту для юрлиц</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>↩️ Возврат и обмен</h3>
+          <ul>
+            <li>14 дней на возврат без объяснений</li>
+            <li>Обмен на другую модель — бесплатно</li>
+            <li>Гарантийный ремонт — до 30 дней</li>
+            <li>Все чеки и документы — официальные</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section section--alt">
+    <div class="container">
+      <h2 class="section__title">Частые <span>вопросы</span></h2>
+      <p class="section__subtitle">Нажмите на вопрос — откроется ответ.</p>
+      <div class="faq">
+        <div class="faq__item">
+          <button class="faq__question">Как оформить заказ? <span>+</span></button>
+          <div class="faq__answer"><p>Добавьте товар в корзину, нажмите «Оформить заказ» — и мы свяжемся с вами для подтверждения.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__question">Есть ли гарантия? <span>+</span></button>
+          <div class="faq__answer"><p>Да, на всю технику действует официальная гарантия производителя — 12 месяцев.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__question">Можно ли вернуть товар? <span>+</span></button>
+          <div class="faq__answer"><p>Да, в течение 14 дней с момента получения, если товар не был в использовании и сохранена упаковка.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__question">Как проверить товар при получении? <span>+</span></button>
+          <div class="faq__answer"><p>Вы можете проверить комплектацию и включить устройство при курьере или в пункте выдачи.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__question">Работаете ли вы с юрлицами? <span>+</span></button>
+          <div class="faq__answer"><p>Да, выставляем счёт и предоставляем все закрывающие документы.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="section">
+    <div class="container contacts">
+      <h2 class="section__title">Свяжитесь <span>с нами</span></h2>
+      <p>Есть вопрос или нужна помощь с выбором? Напишите — ответим быстро.</p>
+      <form class="form" id="contactForm">
+        <input type="text" id="nameInput" placeholder="Ваше имя" required />
+        <input type="text" id="contactInput" placeholder="Email или телефон" required />
+        <textarea id="messageInput" placeholder="Что вас интересует?" rows="3"></textarea>
+        <button type="submit" class="btn btn--full">Отправить</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 MyShop. Техника, которая работает на тебя.</p>
+      <div class="footer__links">
+        <a href="#about">О нас</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛКА ТОВАРА -->
+  <div class="modal" id="productModal">
+    <div class="modal__content">
+      <button class="modal__close" id="modalClose">&times;</button>
+      <div class="modal__top">
+        <div class="modal__icon" id="modalIcon">📱</div>
+        <div>
+          <h3 id="modalTitle">Товар</h3>
+          <div class="modal__rating" id="modalRating">★★★★★ 4.9</div>
+        </div>
+      </div>
+
+      <p id="modalDesc" class="modal__short-desc"></p>
+
+      <div class="modal__section">
+        <h4>Характеристики</h4>
+        <ul id="modalSpecs"></ul>
+      </div>
+
+      <div class="modal__section">
+        <h4>Комплектация</h4>
+        <p id="modalKit"></p>
+      </div>
+
+      <div class="modal__section">
+        <h4>Гарантия и доставка</h4>
+        <p id="modalWarranty"></p>
+      </div>
+
+      <div class="modal__section">
+        <h4>Наличие</h4>
+        <p id="modalStock"></p>
+      </div>
+
+      <div class="modal__price-row">
+        <div class="modal__price" id="modalPrice">0 ₽</div>
+        <div class="modal__qty">
+          <button id="qtyMinus">−</button>
+          <span id="qtyValue">1</span>
+          <button id="qtyPlus">+</button>
+        </div>
+      </div>
+      <button class="btn btn--full" id="modalAddToCart">Добавить в корзину</button>
+
+      <div class="modal__section modal__section--similar">
+        <h4>Похожие товары</h4>
+        <div class="similar" id="modalSimilar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- КОРЗИНА -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__overlay" id="cartOverlay"></div>
+    <aside class="cart-panel">
+      <div class="cart-panel__header">
+        <h3>🛒 Ваша корзина</h3>
+        <button class="modal__close" id="cartClose">&times;</button>
+      </div>
+      <div class="cart-panel__items" id="cartItems"></div>
+      <div class="cart-panel__footer">
+        <div class="cart-total">
+          <span>Итого:</span>
+          <strong id="cartTotal">0 ₽</strong>
+        </div>
+        <button class="btn btn--full" id="checkoutBtn">Оформить заказ</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+  <script src="my.js"></script>
+</body>
+</html>
