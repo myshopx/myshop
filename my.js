@@ -133,8 +133,8 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
-// === ТЕМЫ через select ===
-const themeSelect = document.getElementById("themeSelect");
+// === ТЕМЫ: 4 кнопки-иконки ===
+const themeButtons = document.querySelectorAll("[data-theme-btn]");
 const snow = document.getElementById("snow");
 
 function createSnow() {
@@ -152,6 +152,29 @@ function createSnow() {
   }
 }
 
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+
+  themeButtons.forEach(btn => {
+    btn.classList.toggle("theme-dot--active", btn.dataset.themeBtn === theme);
+  });
+
+  if (theme === "newyear-dark" || theme === "newyear-light") {
+    createSnow();
+  } else if (snow) {
+    snow.innerHTML = "";
+  }
+
+  try { localStorage.setItem("myshop-theme", theme); } catch (e) {}
+}
+
+const savedTheme = (() => { try { return localStorage.getItem("myshop-theme"); } catch (e) { return null; } })();
+const allowedThemes = ["dark", "light", "newyear-dark", "newyear-light"];
+applyTheme(allowedThemes.includes(savedTheme) ? savedTheme : "dark");
+
+themeButtons.forEach(btn => {
+  btn.addEventListener("click", () => applyTheme(btn.dataset.themeBtn));
+});
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
 
