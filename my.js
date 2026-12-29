@@ -133,12 +133,9 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
-// === 4 ТЕМЫ: Тёмная → Светлая → НГ тёмная → НГ светлая ===
-const themeToggle = document.getElementById("themeToggle");
+// === ТЕМЫ через select ===
+const themeSelect = document.getElementById("themeSelect");
 const snow = document.getElementById("snow");
-
-const themeOrder = ["dark", "light", "newyear-dark", "newyear-light"];
-let currentTheme = "dark";
 
 function createSnow() {
   if (!snow) return;
@@ -156,35 +153,25 @@ function createSnow() {
 }
 
 function applyTheme(theme) {
-  if (!themeOrder.includes(theme)) theme = "dark";
-  currentTheme = theme;
   document.documentElement.setAttribute("data-theme", theme);
 
-  if (theme === "dark") {
-    themeToggle.textContent = "☀️ Светлая";
-    if (snow) snow.innerHTML = "";
-  } else if (theme === "light") {
-    themeToggle.textContent = "🎄 НГ тёмная";
-    if (snow) snow.innerHTML = "";
-  } else if (theme === "newyear-dark") {
-    themeToggle.textContent = "❄️ НГ светлая";
+  if (theme === "newyear-dark" || theme === "newyear-light") {
     createSnow();
-  } else if (theme === "newyear-light") {
-    themeToggle.textContent = "🌙 Тёмная";
-    createSnow();
+  } else if (snow) {
+    snow.innerHTML = "";
   }
 
+  if (themeSelect) themeSelect.value = theme;
   try { localStorage.setItem("myshop-theme", theme); } catch (e) {}
 }
 
 const savedTheme = (() => { try { return localStorage.getItem("myshop-theme"); } catch (e) { return null; } })();
-applyTheme(themeOrder.includes(savedTheme) ? savedTheme : "dark");
+const allowedThemes = ["dark", "light", "newyear-dark", "newyear-light"];
+applyTheme(allowedThemes.includes(savedTheme) ? savedTheme : "dark");
 
-themeToggle.addEventListener("click", () => {
-  const idx = themeOrder.indexOf(currentTheme);
-  const next = themeOrder[(idx + 1) % themeOrder.length];
-  applyTheme(next);
-});
+if (themeSelect) {
+  themeSelect.addEventListener("change", () => applyTheme(themeSelect.value));
+}
 
 // Тост
 function showToast(message, options = {}) {
