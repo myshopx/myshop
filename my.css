@@ -481,3 +481,82 @@ body {
   }
   .snow { display: none; }
 }
+/* === НОВОГОДНИЙ ДЕКОР === */
+.ny-garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 300;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+[data-theme="newyear-dark"] .ny-garland,
+[data-theme="newyear-light"] .ny-garland { opacity: 1; }
+
+.ny-garland span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff4d4d;
+  box-shadow: 0 0 10px 2px rgba(255, 77, 77, 0.8);
+  animation: nyBlink 1.6s infinite ease-in-out;
+}
+.ny-garland span:nth-child(2n) { background: #facc15; box-shadow: 0 0 10px 2px rgba(250, 204, 21, 0.8); animation-delay: 0.2s; }
+.ny-garland span:nth-child(3n) { background: #22c55e; box-shadow: 0 0 10px 2px rgba(34, 197, 94, 0.8); animation-delay: 0.4s; }
+.ny-garland span:nth-child(4n) { background: #38bdf8; box-shadow: 0 0 10px 2px rgba(56, 189, 248, 0.8); animation-delay: 0.6s; }
+
+@keyframes nyBlink {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.ny-tree {
+  position: fixed;
+  right: 18px;
+  bottom: 80px;
+  font-size: 54px;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s, transform 0.6s;
+  filter: drop-shadow(0 0 14px rgba(34, 197, 94, 0.6));
+}
+[data-theme="newyear-dark"] .ny-tree,
+[data-theme="newyear-light"] .ny-tree { opacity: 1; transform: translateY(0); }
+
+.ny-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+[data-theme="newyear-dark"] .ny-snow,
+[data-theme="newyear-light"] .ny-snow { opacity: 1; }
+
+.ny-snow span {
+  position: absolute;
+  top: -10px;
+  color: #fff;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+[data-theme="newyear-light"] .ny-snow span { color: #0284c7; opacity: 0.45; }
+
+@media (max-width: 600px) {
+  .ny-tree { font-size: 38px; right: 10px; bottom: 70px; }
+  .ny-garland { height: 20px; }
+  .ny-garland span { width: 8px; height: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-garland, .ny-tree, .ny-snow { display: none; }
+}
