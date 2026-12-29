@@ -202,7 +202,6 @@ themeButtons.forEach(btn => {
   btn.addEventListener("click", () => applyTheme(btn.dataset.themeBtn));
 });
 
-// Запуск гирлянды
 createGarland();
 
 // Тост
