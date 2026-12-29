@@ -176,50 +176,6 @@ themeButtons.forEach(btn => {
   btn.addEventListener("click", () => applyTheme(btn.dataset.themeBtn));
 });
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-
-  themeButtons.forEach(btn => {
-    btn.classList.toggle("theme-dot--active", btn.dataset.themeBtn === theme);
-  });
-
-  if (theme === "newyear-dark" || theme === "newyear-light") {
-    createSnow();
-  } else if (snow) {
-    snow.innerHTML = "";
-  }
-
-  try { localStorage.setItem("myshop-theme", theme); } catch (e) {}
-}
-
-const savedTheme = (() => { try { return localStorage.getItem("myshop-theme"); } catch (e) { return null; } })();
-const allowedThemes = ["dark", "light", "newyear-dark", "newyear-light"];
-applyTheme(allowedThemes.includes(savedTheme) ? savedTheme : "dark");
-
-themeButtons.forEach(btn => {
-  btn.addEventListener("click", () => applyTheme(btn.dataset.themeBtn));
-});
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-
-  if (theme === "newyear-dark" || theme === "newyear-light") {
-    createSnow();
-  } else if (snow) {
-    snow.innerHTML = "";
-  }
-
-  if (themeSelect) themeSelect.value = theme;
-  try { localStorage.setItem("myshop-theme", theme); } catch (e) {}
-}
-
-const savedTheme = (() => { try { return localStorage.getItem("myshop-theme"); } catch (e) { return null; } })();
-const allowedThemes = ["dark", "light", "newyear-dark", "newyear-light"];
-applyTheme(allowedThemes.includes(savedTheme) ? savedTheme : "dark");
-
-if (themeSelect) {
-  themeSelect.addEventListener("change", () => applyTheme(themeSelect.value));
-}
-
 // Тост
 function showToast(message, options = {}) {
   const { title = "Готово", type = "success", icon = "✓", duration = 3500 } = options;
