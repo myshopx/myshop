@@ -185,7 +185,31 @@ body {
   font-family: inherit;
   transition: border-color 0.2s;
 }
-.theme-select:hover { border-color: var(--accent); }
+.theme-switcher {
+  display: flex;
+  gap: 4px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+}
+.theme-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  font-family: inherit;
+}
+.theme-dot:hover { background: var(--accent-soft); transform: scale(1.1); }
+.theme-dot--active { background: var(--accent); color: #fff; }
 
 .cart-btn {
   display: inline-flex; align-items: center; gap: 8px;
