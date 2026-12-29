@@ -21,13 +21,17 @@
         <a href="#faq">Вопросы</a>
         <a href="#contacts">Контакты</a>
       </nav>
-      <div class="header__actions">
-        <div class="theme-switcher">
-          <button class="theme-btn theme-btn--active" data-theme-btn="dark">🌙 Тёмная</button>
-          <button class="theme-btn" data-theme-btn="light">☀️ Светлая</button>
-          <button class="theme-btn" data-theme-btn="newyear-dark">🎄 НГ тёмная</button>
-          <button class="theme-btn" data-theme-btn="newyear-light">❄️ НГ светлая</button>
-        </div>
+           <div class="header__actions">
+        <select class="theme-select" id="themeSelect">
+          <option value="dark">🌙 Тёмная</option>
+          <option value="light">☀️ Светлая</option>
+          <option value="newyear-dark">🎄 НГ тёмная</option>
+          <option value="newyear-light">❄️ НГ светлая</option>
+        </select>
+        <button class="cart-btn" id="cartOpenBtn">
+          🛒 Корзина <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
         <button class="cart-btn" id="cartOpenBtn">
           🛒 Корзина <span class="cart-count" id="cartCount">0</span>
         </button>
