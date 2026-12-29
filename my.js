@@ -152,6 +152,32 @@ function createSnow() {
   }
 }
 
+function createGarland() {
+  const garland = document.getElementById("nyGarland");
+  if (!garland) return;
+  garland.innerHTML = "";
+  for (let i = 0; i < 26; i++) {
+    const bulb = document.createElement("span");
+    garland.appendChild(bulb);
+  }
+}
+
+function createNySnow() {
+  const nySnow = document.getElementById("nySnow");
+  if (!nySnow) return;
+  nySnow.innerHTML = "";
+  for (let i = 0; i < 50; i++) {
+    const flake = document.createElement("span");
+    flake.textContent = Math.random() > 0.5 ? "❄" : "✦";
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.fontSize = 6 + Math.random() * 10 + "px";
+    flake.style.animationDuration = 7 + Math.random() * 10 + "s";
+    flake.style.animationDelay = -Math.random() * 12 + "s";
+    flake.style.opacity = 0.5 + Math.random() * 0.5;
+    nySnow.appendChild(flake);
+  }
+}
+
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
 
@@ -161,8 +187,11 @@ function applyTheme(theme) {
 
   if (theme === "newyear-dark" || theme === "newyear-light") {
     createSnow();
-  } else if (snow) {
-    snow.innerHTML = "";
+    createNySnow();
+  } else {
+    if (snow) snow.innerHTML = "";
+    const nySnow = document.getElementById("nySnow");
+    if (nySnow) nySnow.innerHTML = "";
   }
 
   try { localStorage.setItem("myshop-theme", theme); } catch (e) {}
@@ -175,6 +204,9 @@ applyTheme(allowedThemes.includes(savedTheme) ? savedTheme : "dark");
 themeButtons.forEach(btn => {
   btn.addEventListener("click", () => applyTheme(btn.dataset.themeBtn));
 });
+
+// Запуск гирлянды
+createGarland();
 
 // Тост
 function showToast(message, options = {}) {
