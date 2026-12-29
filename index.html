@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="my.css" />
 </head>
 <body>
+
+  <!-- Снежинки (появляются в новогодней теме) -->
+  <div class="snow" id="snow"></div>
 
   <header class="header">
     <div class="container header__inner">
@@ -19,13 +22,18 @@
         <a href="#faq">Вопросы</a>
         <a href="#contacts">Контакты</a>
       </nav>
-      <button class="cart-btn" id="cartOpenBtn">
-        🛒 Корзина <span class="cart-count" id="cartCount">0</span>
-      </button>
+      <div class="header__actions">
+        <button class="theme-btn" id="themeToggle" title="Переключить тему">🎄 Новый год</button>
+        <button class="cart-btn" id="cartOpenBtn">
+          🛒 Корзина <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <section id="top" class="hero">
+    <div class="hero__glow hero__glow--1"></div>
+    <div class="hero__glow hero__glow--2"></div>
     <div class="container hero__inner">
       <div class="hero__text">
         <span class="hero__badge">Новинки каждую неделю · Доставка по РФ</span>

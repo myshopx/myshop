@@ -121,7 +121,7 @@ const productData = {
   }
 };
 
-// Лёгкое появление блоков при скролле
+// Reveal
 document.querySelectorAll(".section, .feature, .product, .review, .info-card, .faq__item").forEach(el => el.classList.add("reveal"));
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -133,6 +133,48 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
+// Тема + снежинки
+const themeToggle = document.getElementById("themeToggle");
+const snow = document.getElementById("snow");
+let currentTheme = "dark";
+
+function createSnow() {
+  if (!snow) return;
+  snow.innerHTML = "";
+  const count = 28;
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snow__flake";
+    flake.textContent = Math.random() > 0.5 ? "❄" : "•";
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.fontSize = 10 + Math.random() * 14 + "px";
+    flake.style.animationDuration = 6 + Math.random() * 8 + "s";
+    flake.style.animationDelay = -Math.random() * 10 + "s";
+    snow.appendChild(flake);
+  }
+}
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.setAttribute("data-theme", theme);
+  if (theme === "newyear") {
+    themeToggle.textContent = "🌙 Обычная тема";
+    createSnow();
+  } else {
+    themeToggle.textContent = "🎄 Новый год";
+    if (snow) snow.innerHTML = "";
+  }
+  try { localStorage.setItem("myshop-theme", theme); } catch (e) {}
+}
+
+const savedTheme = (() => { try { return localStorage.getItem("myshop-theme"); } catch (e) { return null; } })();
+applyTheme(savedTheme === "newyear" ? "newyear" : "dark");
+
+themeToggle.addEventListener("click", () => {
+  applyTheme(currentTheme === "newyear" ? "dark" : "newyear");
+});
+
+// Тост
 function showToast(message, options = {}) {
   const { title = "Готово", type = "success", icon = "✓", duration = 3500 } = options;
   const container = document.getElementById("toastContainer");
@@ -155,6 +197,7 @@ function showToast(message, options = {}) {
   });
 }
 
+// Успешный заказ
 function showOrderSuccess(total, count) {
   const modal = document.createElement("div");
   modal.className = "success-modal";
@@ -185,12 +228,14 @@ function showOrderSuccess(total, count) {
   });
 }
 
+// Скролл
 const toTop = document.getElementById("toTop");
 window.addEventListener("scroll", () => {
   toTop.classList.toggle("to-top--visible", window.scrollY > 400);
 }, { passive: true });
 toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
+// Фильтры
 document.querySelectorAll(".filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("filter-btn--active"));
@@ -202,6 +247,7 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
   });
 });
 
+// Бренды
 document.querySelectorAll("[data-brand]").forEach(btn => {
   btn.addEventListener("click", () => {
     const brand = btn.dataset.brand;
@@ -225,6 +271,7 @@ document.querySelectorAll("[data-brand]").forEach(btn => {
   });
 });
 
+// Модалка товара
 const modal = document.getElementById("productModal");
 const modalIcon = document.getElementById("modalIcon");
 const modalTitle = document.getElementById("modalTitle");
@@ -278,12 +325,12 @@ function openProduct(name) {
   });
 
   modal.classList.add("modal--open");
-  document.body.style.overflow = "hidden"; // блокируем прокрутку фона
+  document.body.style.overflow = "hidden";
 }
 
 function closeModal() {
   modal.classList.remove("modal--open");
-  document.body.style.overflow = ""; // возвращаем прокрутку
+  document.body.style.overflow = "";
 }
 
 document.querySelectorAll("[data-product]").forEach(btn => {
@@ -301,6 +348,7 @@ modalAddToCart.addEventListener("click", () => {
   closeModal();
 });
 
+// Корзина
 const cart = [];
 const cartDrawer = document.getElementById("cartDrawer");
 const cartOverlay = document.getElementById("cartOverlay");
@@ -311,14 +359,8 @@ const cartCountEl = document.getElementById("cartCount");
 const cartOpenBtn = document.getElementById("cartOpenBtn");
 const checkoutBtn = document.getElementById("checkoutBtn");
 
-function openCart() {
-  cartDrawer.classList.add("cart-drawer--open");
-  document.body.style.overflow = "hidden";
-}
-function closeCart() {
-  cartDrawer.classList.remove("cart-drawer--open");
-  document.body.style.overflow = "";
-}
+function openCart() { cartDrawer.classList.add("cart-drawer--open"); document.body.style.overflow = "hidden"; }
+function closeCart() { cartDrawer.classList.remove("cart-drawer--open"); document.body.style.overflow = ""; }
 cartOpenBtn.addEventListener("click", openCart);
 cartClose.addEventListener("click", closeCart);
 cartOverlay.addEventListener("click", closeCart);
@@ -398,10 +440,12 @@ checkoutBtn.addEventListener("click", () => {
   showOrderSuccess(total, count);
 });
 
+// FAQ
 document.querySelectorAll(".faq__question").forEach(q => {
   q.addEventListener("click", () => q.parentElement.classList.toggle("faq__item--open"));
 });
 
+// Форма
 const contactForm = document.getElementById("contactForm");
 contactForm.addEventListener("submit", (e) => {
   e.preventDefault();
