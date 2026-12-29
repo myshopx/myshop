@@ -560,3 +560,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ny-garland, .ny-tree, .ny-snow { display: none; }
 }
+/* Чтобы гирлянда не пряталась под шапкой */
+.ny-garland {
+  z-index: 200;
+  top: 0;
+  pointer-events: none;
+}
